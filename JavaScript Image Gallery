@@ -1,0 +1,26 @@
+function upDate(previewPic) {
+    console.log("Event triggered");
+    console.log(previewPic.alt);
+    console.log(previewPic.src);
+
+    const imageDiv = document.getElementById("image");
+    imageDiv.innerHTML = previewPic.alt;
+    imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+}
+
+function unDo() {
+    const imageDiv = document.getElementById("image");
+    imageDiv.innerHTML = "Hover over an image below to display it here.";
+    imageDiv.style.backgroundImage = "url('')";
+}
+
+function addTabFocus() {
+    console.log("Page loaded");
+
+    const images = document.querySelectorAll(".gallery img");
+
+    for (let i = 0; i < images.length; i++) {
+        images[i].setAttribute("tabindex", "0");
+        console.log("Tabindex added to image " + (i + 1));
+    }
+}
